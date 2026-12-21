@@ -14,6 +14,7 @@ Plain static HTML, CSS and a little JavaScript. No framework, no build step, no 
 /services/transform/     services/transform/…   Transform
 /about/                  about/index.html       About
 /contact/                contact/index.html     Contact (form)
+/ai-lounge/              ai-lounge/index.html   Facts for AI agents, plus a hand-moderated guestbook
 /privacy/                privacy/index.html     Privacy policy
 404.html                                         Not found page (Vercel serves it automatically)
 
@@ -112,7 +113,7 @@ All motion is CSS plus `main.js`, and it switches off for visitors who choose "r
 
 ## Editing shared parts
 
-The header, footer and mobile menu are repeated in each HTML file (there is no build step). If you change a nav link or footer line, change it in all nine HTML files; a project-wide find and replace in your editor does it in one go.
+The header, footer and mobile menu are repeated in each HTML file (there is no build step). If you change a nav link or footer line, change it in all ten HTML files; a project-wide find and replace in your editor does it in one go.
 
 ## After launch
 

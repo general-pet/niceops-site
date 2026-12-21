@@ -738,6 +738,12 @@ body.menu-open { overflow: hidden; }
   .founder > :first-child { grid-column: 1 / span 5; }
   .founder > :last-child { grid-column: 7 / span 6; }
 }
+.press { border-bottom: 1px solid var(--ink); }
+.press li { position: relative; padding: 18px 0; border-top: 1px solid var(--ink); }
+.press h3 { margin-block: 6px 4px; }
+.press__link::after { content: ""; position: absolute; inset: 0; }
+.press__link { transition: color .2s var(--ease); }
+.press li:hover .press__link { color: var(--accent-text); }
 .values { display: grid; gap: 40px var(--gutter); }
 .values > div { border-top: 1px solid var(--muted); padding-top: 20px; }
 .values p { margin-top: 16px; max-width: 32rem; }
@@ -817,6 +823,25 @@ body.menu-open { overflow: hidden; }
 .nf__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 32px; }
 
 /* ---------- Utilities ---------- */
+/* AI lounge */
+.lounge { border-bottom: 1px solid var(--ink); }
+.lounge__row { display: grid; gap: 12px var(--gutter); padding-block: clamp(24px, 2.5vw, 40px); border-top: 1px solid var(--ink); }
+.lounge__list { font-size: var(--fs-body-l); line-height: 1.5; }
+.lounge__list li + li { margin-top: 12px; }
+.lounge__a { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (min-width: 1024px) {
+  .lounge__row { grid-template-columns: repeat(12, minmax(0,1fr)); }
+  .lounge__row > h2 { grid-column: 1 / span 5; }
+  .lounge__row > div { grid-column: 7 / span 6; }
+}
+.wall { display: grid; gap: var(--gutter); }
+.wall__note { height: 100%; min-height: 220px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: var(--surface); }
+.wall__note--empty { background: none; border: 1px dashed var(--muted); }
+.band-tint .wall .label { color: #5c5a54; }
+.band-tint .wall .hand:not(.hand--muted) { color: var(--accent-text); }
+@media (min-width: 768px) { .wall { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1024px) { .wall { grid-template-columns: repeat(3, minmax(0,1fr)); } .wall li:nth-child(odd) { rotate: -1deg; } }
+
 .mt-s { margin-top: 12px; }
 .mt-m { margin-top: 24px; }
 .mt-l { margin-top: 40px; }
