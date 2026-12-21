@@ -45,6 +45,7 @@
   --rule: #d8d6cf;
   --highlight: #f8c8bc;  /* highlighter pen behind key phrases */
   --accent: #e5432a;      /* red pen: marks, numerals, focus */
+  --on-accent: #f3f0ea;   /* text on a red fill */
   --accent-text: #c2341d; /* AA-safe red for small text and links */
   --tint: #e8e3d8;        /* sand: quote band, photo placeholders, form */
 
@@ -264,26 +265,50 @@ p { text-wrap: pretty; }
   .js .highlight[data-draw].is-drawn { background-size: 100% 88%; }
 }
 
-/* ---------- Circled button (signature CTA) ---------- */
-.btn-circled {
+/* ---------- Slide-in button (CTA) ----------
+   Outlined pill. On hover a circle grows from the bottom edge and fills it,
+   the text moves left and an arrow slides in from the right. */
+.btn {
+  --btn-pad: 28px; --btn-shift: 11px; --btn-arrow: 18px; --btn-arrow-right: 14px;
+  --btn-ease: cubic-bezier(.22, 1.1, .36, 1);
   position: relative; display: inline-flex; align-items: center; justify-content: center;
-  min-height: 56px; padding: 0 34px;
+  min-height: 56px; padding: 0 var(--btn-pad);
+  border: 1.5px solid var(--accent); border-radius: 999px;
   font-family: var(--mono); font-weight: 500; font-size: var(--fs-mono);
-  text-transform: uppercase; letter-spacing: .03em; color: var(--ink);
-  white-space: nowrap; isolation: isolate;
+  text-transform: uppercase; letter-spacing: .03em;
+  color: var(--ink); white-space: nowrap;
+  overflow: hidden; isolation: isolate;
+  transition: color .3s var(--ease), background-color .15s linear;
 }
-.btn-circled .mark {
-  position: absolute; left: -6px; top: 0; width: calc(100% + 16px); height: 100%;
-  z-index: -1;
+.btn::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 50%;
+  width: 112%; aspect-ratio: 1; border-radius: 50%; background: var(--accent);
+  transform: translate(-50%, calc(-50% + 40px)) scale(0);
+  transition: transform .5s var(--btn-ease);
 }
-.btn-circled .mark path { stroke-dashoffset: 0; stroke-width: 2.2; }
-@media (prefers-reduced-motion: no-preference) {
-  .btn-circled:hover .mark path { animation: redraw .7s var(--ease-out); }
+.btn > span { transition: transform .5s var(--btn-ease); }
+.btn__arrow {
+  position: absolute; right: var(--btn-arrow-right); top: 50%;
+  width: var(--btn-arrow); height: var(--btn-arrow); margin-top: calc(var(--btn-arrow) / -2);
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transform: translateX(calc(100% + var(--btn-arrow-right) + 4px));
+  transition: transform .5s var(--btn-ease);
 }
-@keyframes redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.btn-circled:active { transform: translateY(1px); }
-.band-dark .btn-circled { color: var(--paper); }
-.btn-circled--sm { min-height: 48px; padding: 0 20px; }
+.btn--sm { --btn-pad: 22px; --btn-shift: 10px; --btn-arrow: 16px; --btn-arrow-right: 11px; min-height: 48px; }
+
+.band-dark .btn { color: var(--on-accent); } /* ink text would vanish on the dark band */
+
+/* Touch screens have no hover, so they fill while pressed instead of staying stuck on */
+@media (hover: hover) {
+  .btn:hover { color: var(--on-accent); background-color: var(--accent); transition-delay: 0s, .25s; } /* late fill closes the hairline inside the border */
+  .btn:hover::before { transform: translate(-50%, -50%) scale(1); }
+  .btn:hover > span:not(:last-child) { transform: translateX(calc(var(--btn-shift) * -1)); }
+  .btn:hover .btn__arrow { transform: none; }
+}
+.btn:focus-visible, .btn:active { color: var(--on-accent); background-color: var(--accent); transition-delay: 0s, .25s; }
+.btn:focus-visible::before, .btn:active::before { transform: translate(-50%, -50%) scale(1); }
+.btn:focus-visible > span:not(:last-child), .btn:active > span:not(:last-child) { transform: translateX(calc(var(--btn-shift) * -1)); }
+.btn:focus-visible .btn__arrow, .btn:active .btn__arrow { transform: none; }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -681,7 +706,7 @@ body.menu-open { overflow: hidden; }
 .engage { display: grid; gap: 32px; }
 .engage__list li { padding: 14px 0; border-top: 1px solid var(--muted); font-size: var(--fs-body-l); }
 .engage__list li:last-child { border-bottom: 1px solid var(--muted); }
-.engage .btn-circled { margin-top: 24px; }
+.engage .btn { margin-top: 24px; }
 @media (min-width: 1024px) {
   .engage { grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: var(--gutter); }
   .engage > :first-child { grid-column: 1 / span 6; }

@@ -103,7 +103,7 @@ All motion is CSS plus `main.js`, and it switches off for visitors who choose "r
 |---|---|
 | Hero | Headline lines rise in, the rule draws, the photo wipes in, then the red circle draws around “humanity.” |
 | Hand-drawn marks | Underlines and circles draw themselves when scrolled into view (`data-draw`) |
-| Circled buttons | Red circle redraws on hover |
+| Buttons | On hover, red fills up from the bottom and an arrow slides in |
 | Marquee | 40 s loop, pauses on hover |
 | Sections | Fade and rise once when they enter the viewport (`data-reveal`, `data-reveal-stagger`) |
 | Impact numbers | Count up (`data-count`) |
