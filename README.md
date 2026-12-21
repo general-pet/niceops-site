@@ -56,7 +56,7 @@ python3 -m http.server 8000
 
 Search the code for `TODO` and `[` placeholders:
 
-- **Contact form endpoint**: in `contact/index.html` replace `YOUR_FORM_ID` in the form `action` with a [Formspree](https://formspree.io) form ID (free tier is fine; set it to send to hello@niceops.work). Until then, submitting opens the visitor's email app with the message pre-filled, so nothing is lost. If you use a different form service, also add its domain to `connect-src` and `form-action` in the Content-Security-Policy in `vercel.json`.
+- **Contact form**: `contact/index.html` posts to the Jotform form "NiceOps website contact" (`263543057151049`). The input `name`s must match that form's field names, so if you add, delete or recreate a question in Jotform, update them here too. `submit.jotform.com` is allowed in `connect-src` and `form-action` in the Content-Security-Policy in `vercel.json`.
 - **Remaining testimonials**: Nenad Tomić (Mad Head Games) and Rob Oseland (Playstudios). Add them to the `QUOTES` list (Home slider) and the About "Work and words" cards.
 - **Sanja's LinkedIn URL** (About), and the **NiceOps LinkedIn URL** (footer, Contact, JSON-LD `sameAs`).
 - **BytePlus outcome** (About project card).

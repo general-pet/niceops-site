@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/css/styles.css?v=20261120b">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/vendor/lenis.min.js" defer></script>
-<script src="/assets/js/main.js?v=20261120c" defer></script>
+<script src="/assets/js/main.js?v=20261221a" defer></script>
 <script src="/_vercel/insights/script.js" defer></script>
 <script src="/_vercel/speed-insights/script.js" defer></script>
 <script type="application/ld+json">
@@ -130,15 +130,16 @@
       <p class="hand tilt-s mt-m" aria-hidden="true">first coffee’s on us, Belgrade or video</p>
     </div>
     <div class="contact__form" data-reveal>
-      <!-- Set your Formspree (or similar) endpoint here. Until then the form opens the visitor's email app. -->
-      <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate data-contact-form>
-        <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="field__error" data-error-for="name" aria-live="polite"></span></div>
-        <div class="field"><label for="f-company">Company *</label><input id="f-company" name="company" type="text" autocomplete="organization" required><span class="field__error" data-error-for="company" aria-live="polite"></span></div>
-        <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="field__error" data-error-for="email" aria-live="polite"></span></div>
-        <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-        <div class="field field--full"><label for="f-message">What’s going on? *</label><textarea id="f-message" name="message" placeholder="A few lines is plenty." required></textarea><span class="field__error" data-error-for="message" aria-live="polite"></span></div>
-        <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="consent"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent">I agree to NiceOps storing these details to reply to me. See the <a href="/privacy/">privacy policy</a>.</label></div>
+      <!-- Sends to the Jotform form "NiceOps website contact". Field names are Jotform's; main.js finds fields by id. -->
+      <form class="form" action="https://submit.jotform.com/submit/263543057151049" method="POST" novalidate data-contact-form>
+        <input type="hidden" name="formID" value="263543057151049"><input type="hidden" name="simple_spc" value="263543057151049-263543057151049">
+        <div class="field"><label for="f-name">Name *</label><input id="f-name" name="q2_q2_textbox0" type="text" autocomplete="name" required><span class="field__error" data-error-for="name" aria-live="polite"></span></div>
+        <div class="field"><label for="f-company">Company *</label><input id="f-company" name="q3_q3_textbox1" type="text" autocomplete="organization" required><span class="field__error" data-error-for="company" aria-live="polite"></span></div>
+        <div class="field"><label for="f-email">Email *</label><input id="f-email" name="q4_q4_email2" type="email" autocomplete="email" inputmode="email" required><span class="field__error" data-error-for="email" aria-live="polite"></span></div>
+        <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="q5_q5_textbox3" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field field--full"><label for="f-message">What’s going on? *</label><textarea id="f-message" name="q6_q6_textarea4" placeholder="A few lines is plenty." required></textarea><span class="field__error" data-error-for="message" aria-live="polite"></span></div>
+        <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="consent"><input id="f-consent" name="q7_q7_textbox5" value="Yes" type="checkbox" required><label for="f-consent">I agree to NiceOps storing these details to reply to me. See the <a href="/privacy/">privacy policy</a>.</label></div>
         <span class="field__error" data-error-for="consent" aria-live="polite" style="grid-column:1/-1;margin-top:-12px"></span>
         <div class="form__submit"><button class="btn-circled" type="submit"><span>Send message</span><svg class="mark" viewBox="0 0 240 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M34 52 C 8 34, 58 8, 128 9 C 198 10, 238 28, 228 49 C 218 70, 150 77, 100 73 C 48 69, 14 58, 38 30 C 52 17, 82 12, 116 13" stroke-width="2.2"/></svg></button><span class="muted">* required</span></div>
         <p class="form__status" role="status" aria-live="polite"></p>

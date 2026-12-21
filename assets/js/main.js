@@ -183,7 +183,7 @@
       consent: "Please confirm we can store your details to reply."
     };
     function setError(field, msg) {
-      var input = form.elements[field];
+      var input = form.elements["f-" + field];
       var err = form.querySelector('[data-error-for="' + field + '"]');
       if (!input) return;
       if (msg) { input.setAttribute("aria-invalid", "true"); if (err) err.textContent = msg; }
@@ -192,7 +192,7 @@
     function validate() {
       var ok = true, firstBad = null;
       ["name", "company", "email", "message", "consent"].forEach(function (f) {
-        var el = form.elements[f];
+        var el = form.elements["f-" + f];
         if (!el) return;
         var valid = el.type === "checkbox" ? el.checked : el.value.trim() !== "";
         if (f === "email" && valid) valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
@@ -202,30 +202,19 @@
       if (firstBad) firstBad.focus();
       return ok;
     }
-    form.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid")) setError(e.target.name, ""); });
+    form.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid")) setError(e.target.id.slice(2), ""); });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       statusEl.textContent = "";
-      if (form.elements._gotcha && form.elements._gotcha.value) return; // bot
+      if (form.elements["f-gotcha"] && form.elements["f-gotcha"].value) return; // bot
       if (!validate()) return;
 
       var data = new FormData(form);
-      var endpoint = form.getAttribute("action") || "";
-
-      // Not configured yet: fall back to the visitor's email app so no message is lost.
-      if (!endpoint || endpoint.indexOf("YOUR_FORM_ID") !== -1) {
-        var body = "Name: " + data.get("name") + "\nCompany: " + data.get("company") +
-          "\nEmail: " + data.get("email") + "\nPhone: " + (data.get("phone") || "—") + "\n\n" + data.get("message");
-        window.location.href = "mailto:hello@niceops.work?subject=" +
-          encodeURIComponent("Website enquiry from " + data.get("name")) + "&body=" + encodeURIComponent(body);
-        statusEl.textContent = "Your email app should open with the message ready to send.";
-        return;
-      }
 
       var btn = form.querySelector('[type="submit"]');
       btn.disabled = true;
       statusEl.textContent = "Sending…";
-      fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      fetch(form.getAttribute("action"), { method: "POST", body: data })
         .then(function (res) {
           if (!res.ok) throw new Error("Request failed");
           form.reset();
