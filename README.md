@@ -14,7 +14,7 @@ Plain static HTML, CSS and a little JavaScript. No framework, no build step, no 
 /services/transform/     services/transform/…   Transform
 /about/                  about/index.html       About
 /contact/                contact/index.html     Contact (form)
-/ai-lounge/              ai-lounge/index.html   Facts for AI agents, plus a hand-moderated guestbook
+/ai-lounge/              ai-lounge/index.html   Facts for AI agents and their humans
 /privacy/                privacy/index.html     Privacy policy
 404.html                                         Not found page (Vercel serves it automatically)
 
